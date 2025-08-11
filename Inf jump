@@ -1,0 +1,80 @@
+-- Script Infinite Jump with Toggle GUI
+
+local player = game.Players.LocalPlayer
+local mouse = player:GetMouse()
+local UserInputService = game:GetService("UserInputService")
+
+-- State infinite jump (default ON)
+local infJumpEnabled = true
+
+-- Create ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "InfJumpByR0cketk1dd"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+-- Create Frame
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 200, 0, 60)
+frame.Position = UDim2.new(0, 20, 0, 20)
+frame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+frame.BorderSizePixel = 0
+frame.Parent = screenGui
+
+-- Create Title Label
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 25)
+title.BackgroundTransparency = 1
+title.Text = "Inf jump by r0cketk1dd."
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 18
+title.Parent = frame
+
+-- Create Toggle Button
+local toggleBtn = Instance.new("TextButton")
+toggleBtn.Size = UDim2.new(1, -20, 0, 30)
+toggleBtn.Position = UDim2.new(0, 10, 0, 30)
+toggleBtn.BackgroundColor3 = Color3.fromRGB(0, 170, 0) -- hijau
+toggleBtn.Text = "enabled"
+toggleBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+toggleBtn.Font = Enum.Font.GothamBold
+toggleBtn.TextSize = 20
+toggleBtn.AutoButtonColor = false
+toggleBtn.Parent = frame
+
+-- Function untuk update button tampilan
+local function updateButton()
+    if infJumpEnabled then
+        toggleBtn.BackgroundColor3 = Color3.fromRGB(0, 170, 0) -- hijau
+        toggleBtn.Text = "enabled"
+    else
+        toggleBtn.BackgroundColor3 = Color3.fromRGB(170, 0, 0) -- merah
+        toggleBtn.Text = "disabled"
+    end
+end
+
+-- Infinite jump logic
+local function onJumpRequest()
+    if infJumpEnabled then
+        local character = player.Character
+        if character and character:FindFirstChildOfClass("Humanoid") then
+            local humanoid = character:FindFirstChildOfClass("Humanoid")
+            if humanoid:GetState() ~= Enum.HumanoidStateType.Freefall then
+                humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+            end
+        end
+    end
+end
+
+-- Toggle button click event
+toggleBtn.MouseButton1Click:Connect(function()
+    infJumpEnabled = not infJumpEnabled
+    updateButton()
+end)
+
+-- Connect jump request
+UserInputService.JumpRequest:Connect(onJumpRequest)
+
+-- Set awal button
+updateButton()
